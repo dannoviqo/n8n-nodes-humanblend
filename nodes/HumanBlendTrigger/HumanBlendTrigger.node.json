@@ -5,10 +5,10 @@
 	"categories": ["Marketing & Content"],
 	"resources": {
 		"credentialDocumentation": [
-			{ "url": "https://github.com/DIGITECH-SEO/n8n-nodes-humanblend#set-up" }
+			{ "url": "https://github.com/dannoviqo/n8n-nodes-humanblend#set-up" }
 		],
 		"primaryDocumentation": [
-			{ "url": "https://github.com/DIGITECH-SEO/n8n-nodes-humanblend#humanblend-trigger" }
+			{ "url": "https://github.com/dannoviqo/n8n-nodes-humanblend#humanblend-trigger" }
 		]
 	}
 }

@@ -3,7 +3,7 @@
     "version": "0.1.0",
     "description": "n8n nodes for HumanBlend: humanize AI-assisted drafts for content and SEO teams, check a text for AI, and trigger workflows when a run ends",
     "license": "MIT",
-    "homepage": "https://github.com/DIGITECH-SEO/n8n-nodes-humanblend#readme",
+    "homepage": "https://github.com/dannoviqo/n8n-nodes-humanblend#readme",
     "keywords": [
         "n8n-community-node-package",
         "humanblend",
@@ -18,7 +18,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/DIGITECH-SEO/n8n-nodes-humanblend.git"
+        "url": "git+https://github.com/dannoviqo/n8n-nodes-humanblend.git"
     },
     "scripts": {
         "build": "n8n-node build",
@@ -58,6 +58,6 @@
         "n8n-workflow": "*"
     },
     "bugs": {
-        "url": "https://github.com/DIGITECH-SEO/n8n-nodes-humanblend/issues"
+        "url": "https://github.com/dannoviqo/n8n-nodes-humanblend/issues"
     }
 }

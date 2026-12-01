@@ -12,7 +12,7 @@ export class HumanBlendApi implements ICredentialType {
 
 	icon = { light: 'file:humanblend.svg', dark: 'file:humanblend.dark.svg' } as const;
 
-	documentationUrl = 'https://github.com/DIGITECH-SEO/n8n-nodes-humanblend#set-up';
+	documentationUrl = 'https://github.com/dannoviqo/n8n-nodes-humanblend#set-up';
 
 	properties: INodeProperties[] = [
 		{
