@@ -145,7 +145,7 @@ export class HumanBlend implements INodeType {
 					{
 						name: 'Humanize for SEO',
 						value: 'humanizeSeo',
-						description: 'Humanize an article around a target keyword',
+						description: 'Humanize an article of at least 300 words around a target keyword',
 						action: 'Humanize a text for SEO',
 					},
 				],

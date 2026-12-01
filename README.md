@@ -37,12 +37,16 @@ You need a HumanBlend account on a plan (the API comes with every plan).
 | Resource | Operation | What it does |
 |---|---|---|
 | Text | **Humanize** | Rewrites a text so it reads naturally, keeping its meaning. |
-| Text | **Humanize for SEO** | The same, around a target keyword. Optional location and up to 19 secondary keywords. |
+| Text | **Humanize for SEO** | The same, around a target keyword. Optional location and up to 19 secondary keywords. Needs at least 300 words. |
 | Text | **Check for AI** | Reads the text with both detectors and returns `scores.standard` and `scores.strict`. Costs credits per word. |
 | Run | **Get** | Fetches a run (or an AI check) by its ID, with the text and scores once it has finished. |
 | Account | **Get** | Your plan, credits available, limits and this key's scopes. Works on an account with no plan, and says so. |
 
 Options on Humanize and Check for AI: format (plain text or Markdown), spelling (Humanize only: auto, US or British), up to 10 metadata labels that come back on the run, an Idempotency Key and a Callback URL.
+
+### Text length
+
+Humanize and Check for AI need at least 40 words, and a run is limited by your plan (Pro: up to 2,000 words). Humanize for SEO needs at least 300 words. Too short or too long is reported with HumanBlend's own message.
 
 ### Wait for the result
 
@@ -102,7 +106,7 @@ Each event arrives as `{ id, type, created_at, data }`.
 Import any of these with **Workflow menu, Import from file**, then pick your HumanBlend API credential on the HumanBlend nodes.
 
 1. [`examples/01-humanize-and-check.json`](examples/01-humanize-and-check.json): humanize a draft, then check the result.
-2. [`examples/02-long-article-wait-node.json`](examples/02-long-article-wait-node.json): Humanize for SEO with the callback URL and a Wait node, then read the finished text.
+2. [`examples/02-long-article-wait-node.json`](examples/02-long-article-wait-node.json): Humanize with the callback URL and a Wait node, then read the finished text.
 3. [`examples/03-run-finished-trigger.json`](examples/03-run-finished-trigger.json): the HumanBlend Trigger on finished runs, failed runs and low credits, split by what happened.
 
 ## Using the node as an AI tool
