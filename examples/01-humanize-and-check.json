@@ -1,0 +1,116 @@
+{
+  "name": "HumanBlend: humanize a draft and check it",
+  "nodes": [
+    {
+      "id": "t1",
+      "name": "When clicking Test workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "s1",
+      "name": "Your draft",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0",
+              "name": "draft",
+              "value": "Artificial intelligence has revolutionized the way businesses create content. Moreover, it is important to note that quality matters. In conclusion, teams should leverage these tools to streamline their workflows.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "h1",
+      "name": "Humanize",
+      "type": "n8n-nodes-humanblend.humanBlend",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "humanize",
+        "text": "={{ $json.draft }}",
+        "waitForResult": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "h2",
+      "name": "Check for AI",
+      "type": "n8n-nodes-humanblend.humanBlend",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "checkAi",
+        "text": "={{ $('Humanize').item.json.output }}",
+        "waitForResult": true,
+        "checkOptions": {}
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Test workflow": {
+      "main": [
+        [
+          {
+            "node": "Your draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your draft": {
+      "main": [
+        [
+          {
+            "node": "Humanize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Humanize": {
+      "main": [
+        [
+          {
+            "node": "Check for AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+	"node": "n8n-nodes-humanblend.humanBlend",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/DIGITECH-SEO/n8n-nodes-humanblend#set-up" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/DIGITECH-SEO/n8n-nodes-humanblend#readme" }
+		]
+	}
+}

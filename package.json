@@ -1,0 +1,63 @@
+{
+    "name": "n8n-nodes-humanblend",
+    "version": "0.1.0",
+    "description": "n8n nodes for HumanBlend: humanize AI-assisted drafts for content and SEO teams, check a text for AI, and trigger workflows when a run ends",
+    "license": "MIT",
+    "homepage": "https://github.com/DIGITECH-SEO/n8n-nodes-humanblend#readme",
+    "keywords": [
+        "n8n-community-node-package",
+        "humanblend",
+        "humanizer",
+        "seo",
+        "content"
+    ],
+    "author": {
+        "name": "HumanBlend",
+        "email": "support@humanblended.com",
+        "url": "https://humanblended.com"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DIGITECH-SEO/n8n-nodes-humanblend.git"
+    },
+    "scripts": {
+        "build": "n8n-node build",
+        "build:watch": "tsc --watch",
+        "dev": "n8n-node dev",
+        "lint": "n8n-node lint",
+        "lint:fix": "n8n-node lint --fix",
+        "release": "n8n-node release",
+        "prepublishOnly": "n8n-node prerelease",
+        "test": "vitest run",
+        "scan": "npm run build && npx --yes @n8n/scan-community-package ."
+    },
+    "files": [
+        "dist"
+    ],
+    "n8n": {
+        "n8nNodesApiVersion": 1,
+        "strict": true,
+        "credentials": [
+            "dist/credentials/HumanBlendApi.credentials.js"
+        ],
+        "nodes": [
+            "dist/nodes/HumanBlend/HumanBlend.node.js",
+            "dist/nodes/HumanBlendTrigger/HumanBlendTrigger.node.js"
+        ]
+    },
+    "devDependencies": {
+        "@n8n/node-cli": "*",
+        "eslint": "9.32.0",
+        "prettier": "3.6.2",
+        "release-it": "^21.1.0",
+        "typescript": "5.9.2",
+        "vitest": "^3.2.4",
+        "@types/node": "^22.0.0"
+    },
+    "peerDependencies": {
+        "n8n-workflow": "*"
+    },
+    "bugs": {
+        "url": "https://github.com/DIGITECH-SEO/n8n-nodes-humanblend/issues"
+    }
+}

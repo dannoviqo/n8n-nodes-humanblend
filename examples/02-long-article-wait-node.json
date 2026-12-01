@@ -1,0 +1,153 @@
+{
+  "name": "HumanBlend: long article with the Wait node",
+  "nodes": [
+    {
+      "id": "t1",
+      "name": "When clicking Test workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "s1",
+      "name": "Your article",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0",
+              "name": "article",
+              "value": "Artificial intelligence has revolutionized the way businesses create content. Moreover, it is important to note that quality matters. In conclusion, teams should leverage these tools to streamline their workflows. (Paste the full article here.)",
+              "type": "string"
+            },
+            {
+              "id": "a1",
+              "name": "keyword",
+              "value": "content workflow",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "h1",
+      "name": "Start the run",
+      "type": "n8n-nodes-humanblend.humanBlend",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "humanizeSeo",
+        "text": "={{ $json.article }}",
+        "keyword": "={{ $json.keyword }}",
+        "location": "",
+        "secondaryKeywords": "",
+        "waitForResult": false,
+        "options": {
+          "callbackUrl": "={{ $execution.resumeUrl }}"
+        }
+      }
+    },
+    {
+      "id": "w1",
+      "name": "Wait for HumanBlend",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "options": {}
+      },
+      "webhookId": "5c0f6a52-6d57-4a42-9d3e-3f9a3d0b8f11"
+    },
+    {
+      "id": "h2",
+      "name": "Get the result",
+      "type": "n8n-nodes-humanblend.humanBlend",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "run",
+        "operation": "get",
+        "runId": "={{ $json.body.id }}",
+        "runType": "jobs"
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Test workflow": {
+      "main": [
+        [
+          {
+            "node": "Your article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your article": {
+      "main": [
+        [
+          {
+            "node": "Start the run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start the run": {
+      "main": [
+        [
+          {
+            "node": "Wait for HumanBlend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for HumanBlend": {
+      "main": [
+        [
+          {
+            "node": "Get the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
