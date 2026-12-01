@@ -61,15 +61,19 @@ export function describeApiError(status: number, body: IDataObject): { message: 
 		case 'plan_required': {
 			if (typeof details.plans_url === 'string') lines.push(`Choose a plan here: ${details.plans_url}`);
 			if (isObject(details.trial)) {
-				lines.push(
-					`A card trial is available: ${String(details.trial.credits)} credits for ${String(details.trial.days)} days.`,
-				);
+				const credits = details.trial.credits === null ? 'trial credits' : `${String(details.trial.credits)} credits`;
+				lines.push(`A card trial is available: ${credits} for ${String(details.trial.days)} days.`);
 			}
 			break;
 		}
 		case 'insufficient_credits':
 			lines.push(
 				`This needs ${String(details.needed)} credits and the account has ${String(details.available)} (short by ${String(details.short_by)}). Add credits or change plan in HumanBlend.`,
+			);
+			break;
+		case 'endpoint_limit':
+			lines.push(
+				`The account already has ${String(details.limit)} webhook endpoints. Delete unused ones on the Developers page, or deactivate workflows that no longer need them.`,
 			);
 			break;
 		case 'key_cap_reached':

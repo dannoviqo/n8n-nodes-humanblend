@@ -63,6 +63,17 @@ describe('describeApiError', () => {
 		expect(e.description).toContain('3000 credits for 3 days');
 		expect(e.description).toContain('Request id: req_123');
 	});
+	it('shows plan_required when the trial has no credit figure or is null', () => {
+		const withNull = describeApiError(403, { ...planRequired, details: { plans_url: 'https://x/y', trial: { days: 3, credits: null } } });
+		expect(withNull.description).toContain('trial credits for 3 days');
+		const noTrial = describeApiError(403, { ...planRequired, details: { plans_url: 'https://x/y', trial: null } });
+		expect(noTrial.description).not.toContain('card trial');
+		expect(noTrial.description).toContain('https://x/y');
+	});
+	it('explains the webhook endpoint limit', () => {
+		const e = describeApiError(409, { error: 'Too many endpoints.', code: 'endpoint_limit', details: { limit: 50 } });
+		expect(e.description).toContain('already has 50 webhook endpoints');
+	});
 	it('explains insufficient_credits with the shortfall', () => {
 		const e = describeApiError(402, {
 			error: 'Not enough credits.',

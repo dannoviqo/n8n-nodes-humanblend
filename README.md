@@ -58,7 +58,7 @@ Humanize returns the run: `id`, `status`, `output` (the new text), `output_words
 
 For long articles, or many items at once, do not keep the node waiting. Start the run with **Wait for the Result** off and the **Callback URL** set to `{{ $execution.resumeUrl }}`, then put a **Wait** node (Resume: On Webhook Call, method POST) after it. When the run ends HumanBlend sends one POST to that address and the workflow carries on. Then use **Run, Get** with `{{ $json.body.id }}` to read the finished text. Example 2 below is exactly this.
 
-The callback carries no text and no scores. It only says "the run has ended", and you read the result with your own key.
+The callback carries no text and no scores. It only says "the run has ended" (`{ object, type, id, status }`), and you read the result with your own key. It can arrive up to about a minute after the run ends.
 
 ### Retries and double charges
 
@@ -69,6 +69,7 @@ Every Humanize and Check for AI call sends an `Idempotency-Key` built from the e
 HumanBlend's own sentence is shown, with what to do about it:
 
 - `plan_required`: the account has no plan. The error carries the link to choose one (`details.plans_url`) and, when the account can start the card trial, what it includes.
+- `endpoint_limit` (Trigger): the account has reached its cap of webhook endpoints (50 for integrations, 5 for hand-made ones).
 - `insufficient_credits`: how many credits the run needs, how many you have, and the shortfall.
 - `key_cap_reached`, `insufficient_scope`, `invalid_api_key`, `rate_limited` and `concurrency_limit` (the node waits for the `Retry-After` and retries a rate limit up to three times).
 - A run that failed, was cancelled or expired stops the workflow with the reason and the run ID. With **Continue On Fail**, the error comes out as an item instead.
@@ -91,7 +92,7 @@ How it works:
 - **Activate** the workflow and the trigger adds a webhook endpoint to your HumanBlend account (`POST /v1/webhooks`, with `source: "n8n"` and the workflow's name as its label). **Deactivate** it and the endpoint is deleted. The signing secret is kept in the workflow, never shown.
 - **Every call is checked.** The trigger verifies the `HumanBlend-Signature` header (HMAC-SHA256 over `timestamp.body` with the endpoint's secret) and rejects a wrong signature, a changed body or a timestamp older than 5 minutes with a 401. Nothing starts.
 - **Include the Result Text** (on by default): HumanBlend never sends text in a webhook, so for `job.succeeded` the trigger reads the run with your key and adds `output`, the scores and the credits to `data`.
-- The endpoint address must be a public https address, so n8n needs a public URL (n8n Cloud has one; self-hosted needs `WEBHOOK_URL` set). The trigger needs a key with the `webhooks` scope. Endpoints made by integrations count against their own cap of 50 per account.
+- The endpoint address must be a public https address, so n8n needs a public URL (n8n Cloud has one; self-hosted needs `WEBHOOK_URL` set). The trigger needs a key with the `webhooks` scope. Endpoints made by integrations count against their own cap of 50 per account, and one that stays switched off for 30 days is deleted by HumanBlend.
 - If you rotate the endpoint's secret in HumanBlend, deactivate and activate the workflow so the trigger makes a new one.
 
 Each event arrives as `{ id, type, created_at, data }`.
