@@ -52,7 +52,7 @@
     "release-it": "^21.1.0",
     "typescript": "5.9.2",
     "vitest": "^3.2.4",
-    "@types/node": "^22.0.0"
+    "@types/node": "^26.6.11"
   },
   "peerDependencies": {
     "n8n-workflow": "*"
