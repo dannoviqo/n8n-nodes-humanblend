@@ -68,6 +68,29 @@ describe('HumanBlend Trigger: activate and deactivate', () => {
 		const router: Router = () => ({ statusCode: 404, body: { error: 'Not found.', code: 'not_found' } });
 		const ctx = fakeContext({ params: {}, router, staticData: { webhookId: 'wh_1', secret: 's' } });
 		expect(await hooks.delete.call(ctx as never)).toBe(true);
+		expect(ctx.staticData).toEqual({});
+	});
+
+	it.each([401, 403, 500])('delete reports a %i and keeps the id and secret for a later retry', async (statusCode) => {
+		const router: Router = () => ({ statusCode, body: { error: 'Nope.', code: 'nope' } });
+		const ctx = fakeContext({ params: {}, router, staticData: { webhookId: 'wh_1', secret: 's' } });
+		await expect(hooks.delete.call(ctx as never)).rejects.toMatchObject({ httpCode: String(statusCode) });
+		expect(ctx.staticData).toEqual({ webhookId: 'wh_1', secret: 's' });
+	});
+
+	it('delete reports a network failure and keeps the id and secret', async () => {
+		const router: Router = () => { throw new Error('socket hang up'); };
+		const ctx = fakeContext({ params: {}, router, staticData: { webhookId: 'wh_1', secret: 's' } });
+		await expect(hooks.delete.call(ctx as never)).rejects.toThrow('Could not remove the HumanBlend webhook endpoint wh_1');
+		expect(ctx.staticData).toEqual({ webhookId: 'wh_1', secret: 's' });
+	});
+
+	it('delete with no endpoint kept makes no call', async () => {
+		const router: Router = () => ({ statusCode: 204, body: '' });
+		const ctx = fakeContext({ params: {}, router, staticData: { secret: 's' } });
+		expect(await hooks.delete.call(ctx as never)).toBe(true);
+		expect(ctx.calls).toHaveLength(0);
+		expect(ctx.staticData).toEqual({});
 	});
 });
 

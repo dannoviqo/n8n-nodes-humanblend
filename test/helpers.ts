@@ -48,6 +48,7 @@ export function fakeContext(opts: {
 			if (indexOrDefault !== undefined && typeof indexOrDefault !== 'number') return indexOrDefault;
 			throw new Error(`parameter ${name} not set in the test`);
 		},
+		logger: { warn: vi.fn(), info: vi.fn(), error: vi.fn(), debug: vi.fn() },
 		getWorkflowStaticData: () => staticData,
 		getWorkflow: () => opts.workflow ?? { id: 'wf_1', name: 'Demo' },
 		getNodeWebhookUrl: () => opts.webhookUrl ?? 'https://n8n.example.com/webhook/abc/webhook',

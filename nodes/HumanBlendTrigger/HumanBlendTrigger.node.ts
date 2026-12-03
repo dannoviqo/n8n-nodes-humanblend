@@ -1,12 +1,13 @@
 import type {
 	IDataObject,
+	JsonObject,
 	IHookFunctions,
 	INodeType,
 	INodeTypeDescription,
 	IWebhookFunctions,
 	IWebhookResponseData,
 } from 'n8n-workflow';
-import { NodeConnectionTypes } from 'n8n-workflow';
+import { NodeApiError, NodeConnectionTypes } from 'n8n-workflow';
 
 import { CREDENTIAL_NAME, humanBlendRequest } from '../HumanBlend/GenericFunctions';
 import { verifySignature } from '../HumanBlend/signature';
@@ -134,16 +135,27 @@ export class HumanBlendTrigger implements INodeType {
 			async delete(this: IHookFunctions): Promise<boolean> {
 				const data = this.getWorkflowStaticData('node');
 				const id = data.webhookId as string | undefined;
-				delete data.webhookId;
-				delete data.secret;
-				if (!id) return true;
+				if (!id) {
+					delete data.secret;
+					return true;
+				}
 				try {
 					await humanBlendRequest.call(this, 'DELETE', `/webhooks/${encodeURIComponent(id)}`);
 				} catch (error) {
-					// Already gone is what we wanted. Anything else is reported to n8n.
-					if ((error as { httpCode?: string }).httpCode === '404') return true;
-					return false;
+					// Already gone is what we wanted. Anything else (401, 403, 5xx, network) is reported to n8n, and the
+					// id and secret are kept so the endpoint can still be removed on the next deactivation or activation.
+					const httpCode = (error as { httpCode?: string }).httpCode;
+					if (httpCode !== '404') {
+						this.logger.warn(`HumanBlend: could not remove webhook endpoint ${id}`, { error });
+						throw new NodeApiError(this.getNode(), error as JsonObject, {
+							message: `Could not remove the HumanBlend webhook endpoint ${id}. It is kept and removed on the next try.`,
+							description: (error as { description?: string; message?: string }).description ?? (error as Error).message,
+							...(httpCode ? { httpCode } : {}),
+						});
+					}
 				}
+				delete data.webhookId;
+				delete data.secret;
 				return true;
 			},
 		},
