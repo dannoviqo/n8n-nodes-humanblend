@@ -23,7 +23,7 @@ export class HumanBlendApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Create a key on the Developers page of your HumanBlend account (app.humanblended.com/app/developers). Give it the scopes the workflow needs: read, humanize, detect and webhooks.',
+				'Create a key on the Developers page of your HumanBlend account (app.humanblended.com/app/developers). Give it the scopes the workflow needs: read, humanize, detect, and webhooks for the HumanBlend Trigger.',
 		},
 		{
 			displayName: 'Base URL',

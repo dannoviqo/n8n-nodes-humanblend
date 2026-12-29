@@ -17,9 +17,37 @@ import {
 
 const textOnly = { resource: ['text'] };
 
-/** The options every run shares. `withHumanizeFields` adds the ones that only a humanize run takes. */
-function runOptions(operations: string[], withHumanizeFields: boolean): INodeProperties {
+/** What Humanize for SEO can also take. */
+const seoFields: INodeProperties[] = [
+	{
+		displayName: 'Location',
+		name: 'location',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. United States',
+		description: 'The place the article is written for. The United States when left out.',
+	},
+	{
+		displayName: 'Secondary Keywords',
+		name: 'secondaryKeywords',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. running shoes, trail shoes',
+		description: 'Up to 19 more keywords, separated by commas',
+	},
+];
+
+/**
+ * The options every run shares. `withHumanizeFields` adds the ones that only a humanize run takes, `more` the ones of
+ * one operation.
+ */
+function runOptions(
+	operations: string[],
+	withHumanizeFields: boolean,
+	more: INodeProperties[] = [],
+): INodeProperties {
 	const fields: INodeProperties[] = [
+		...more,
 		{
 			displayName: 'Callback URL',
 			name: 'callbackUrl',
@@ -134,19 +162,19 @@ export class HumanBlend implements INodeType {
 						name: 'Check for AI',
 						value: 'checkAi',
 						description: 'Read how AI-like a text looks, with both detectors (costs credits per word)',
-						action: 'Check a text for AI',
+						action: 'Check text for AI',
 					},
 					{
 						name: 'Humanize',
 						value: 'humanize',
 						description: 'Rewrite a text so it reads naturally, keeping its meaning',
-						action: 'Humanize a text',
+						action: 'Humanize text',
 					},
 					{
 						name: 'Humanize for SEO',
 						value: 'humanizeSeo',
 						description: 'Humanize an article of at least 300 words around a target keyword',
-						action: 'Humanize a text for SEO',
+						action: 'Humanize text for SEO',
 					},
 				],
 				default: 'humanize',
@@ -171,24 +199,6 @@ export class HumanBlend implements INodeType {
 				description: 'The main keyword the article is written for',
 			},
 			{
-				displayName: 'Location',
-				name: 'location',
-				type: 'string',
-				default: '',
-				placeholder: 'United States',
-				displayOptions: { show: { resource: ['text'], operation: ['humanizeSeo'] } },
-				description: 'The place the article is written for. Leave empty for the United States.',
-			},
-			{
-				displayName: 'Secondary Keywords',
-				name: 'secondaryKeywords',
-				type: 'string',
-				default: '',
-				placeholder: 'running shoes, trail shoes',
-				displayOptions: { show: { resource: ['text'], operation: ['humanizeSeo'] } },
-				description: 'Up to 19 more keywords, separated by commas',
-			},
-			{
 				displayName: 'Wait for the Result',
 				name: 'waitForResult',
 				type: 'boolean',
@@ -197,7 +207,8 @@ export class HumanBlend implements INodeType {
 				description:
 					'Whether to wait until the run has ended and return its result (up to 10 minutes). Turn off to get the run back at once, then use a Wait node with a callback URL or Get Run later.',
 			},
-			runOptions(['humanize', 'humanizeSeo'], true),
+			runOptions(['humanize'], true),
+			runOptions(['humanizeSeo'], true, seoFields),
 			runOptions(['checkAi'], false),
 
 			// ---- Run ----
@@ -212,7 +223,7 @@ export class HumanBlend implements INodeType {
 						name: 'Get',
 						value: 'get',
 						description: 'Get a run, with its text and scores once it has finished',
-						action: 'Get a run',
+						action: 'Get run',
 					},
 				],
 				default: 'get',
@@ -250,7 +261,7 @@ export class HumanBlend implements INodeType {
 						name: 'Get',
 						value: 'get',
 						description: 'Get the plan, credits available, limits and this key’s scopes',
-						action: 'Get the account',
+						action: 'Get account',
 					},
 				],
 				default: 'get',
@@ -330,9 +341,9 @@ async function runText(this: IExecuteFunctions, operation: string, i: number): P
 		const keyword = (this.getNodeParameter('keyword', i) as string).trim();
 		if (!keyword) throw new NodeOperationError(node, 'Keyword is empty.', { itemIndex: i });
 		const seo: IDataObject = { keyword };
-		const location = (this.getNodeParameter('location', i, '') as string).trim();
+		const location = String(options.location ?? '').trim();
 		if (location) seo.location = location;
-		const more = (this.getNodeParameter('secondaryKeywords', i, '') as string)
+		const more = String(options.secondaryKeywords ?? '')
 			.split(',')
 			.map((k) => k.trim())
 			.filter(Boolean);

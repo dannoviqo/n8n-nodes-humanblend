@@ -47,7 +47,7 @@ export class HumanBlendTrigger implements INodeType {
 		properties: [
 			{
 				displayName:
-					'The API key needs the "webhooks" scope. When the workflow is activated, the trigger adds a webhook endpoint to your HumanBlend account, and removes it when the workflow is deactivated.',
+					'When the workflow is activated, the trigger adds a webhook endpoint to your HumanBlend account, and removes it when the workflow is deactivated.',
 				name: 'notice',
 				type: 'notice',
 				default: '',

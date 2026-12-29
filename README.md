@@ -37,12 +37,12 @@ You need a HumanBlend account on a plan (the API comes with every plan).
 | Resource | Operation | What it does |
 |---|---|---|
 | Text | **Humanize** | Rewrites a text so it reads naturally, keeping its meaning. |
-| Text | **Humanize for SEO** | The same, around a target keyword. Optional location and up to 19 secondary keywords. Needs at least 300 words. |
+| Text | **Humanize for SEO** | The same, around a target keyword. Location and up to 19 secondary keywords are under Options. Needs at least 300 words. |
 | Text | **Check for AI** | Reads the text with both detectors and returns `scores.standard` and `scores.strict`. Costs credits per word. |
 | Run | **Get** | Fetches a run (or an AI check) by its ID, with the text and scores once it has finished. |
 | Account | **Get** | Your plan, credits available, limits and this key's scopes. Works on an account with no plan, and says so. |
 
-Options on Humanize and Check for AI: format (plain text or Markdown), spelling (Humanize only: auto, US or British), up to 10 metadata labels that come back on the run, an Idempotency Key and a Callback URL.
+Options on Humanize, Humanize for SEO and Check for AI: format (plain text or Markdown), spelling (not on Check for AI: auto, US or British), up to 10 metadata labels that come back on the run, an Idempotency Key and a Callback URL.
 
 ### Text length
 

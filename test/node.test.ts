@@ -105,8 +105,7 @@ describe('HumanBlend node', () => {
 				operation: 'humanizeSeo',
 				waitForResult: false,
 				keyword: 'trail running shoes',
-				location: 'Denver',
-				secondaryKeywords: 'best trail shoes, , trail shoe guide',
+				options: { location: 'Denver', secondaryKeywords: 'best trail shoes, , trail shoe guide' },
 			},
 			router,
 		});
@@ -123,8 +122,7 @@ describe('HumanBlend node', () => {
 				...humanizeParams,
 				operation: 'humanizeSeo',
 				keyword: 'k1',
-				location: '',
-				secondaryKeywords: Array.from({ length: 20 }, (_, i) => `keyword ${i}`).join(','),
+				options: { secondaryKeywords: Array.from({ length: 20 }, (_, i) => `keyword ${i}`).join(',') },
 			},
 			router: () => ({ statusCode: 202, body: jobQueued }),
 		});
